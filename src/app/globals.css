@@ -460,7 +460,7 @@ footer { border-top: 1px solid var(--border); padding: 40px 60px; display: flex;
 .loader-svg { width: min(82vw, 380px); height: min(82vw, 380px); }
 .lch-spin-cw  { transform-box: view-box; transform-origin: 50% 50%; animation: lSpin  12s linear infinite; }
 .lch-spin-ccw { transform-box: view-box; transform-origin: 50% 50%; animation: lSpinR 22s linear infinite; }
-.lch-orbit    { transform-box: view-box; transform-origin: 50% 50%; animation: lSpin  11s linear infinite; }
+.lch-orbit    { transform-box: view-box; transform-origin: 50% 50%; animation: lSpin  14s linear infinite; }
 .lch-pulse    { transform-box: fill-box; transform-origin: center; animation: lPulse 1.4s ease-in-out infinite; }
 @keyframes lSpin  { to { transform: rotate( 360deg); } }
 @keyframes lSpinR { to { transform: rotate(-360deg); } }

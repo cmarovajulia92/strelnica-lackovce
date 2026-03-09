@@ -86,12 +86,6 @@ export default function Home() {
       {/* LOADER */}
       <div id="loader">
         <svg className="loader-svg" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
-              <feGaussianBlur stdDeviation="2.5" result="blur" />
-              <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-            </filter>
-          </defs>
           <circle cx="200" cy="200" r="136" stroke="#251900" strokeWidth="1.5" />
           <circle cx="200" cy="200" r="108" stroke="#302000" strokeWidth="1" />
           <circle cx="200" cy="200" r="80" stroke="#3e2a00" strokeWidth="1" />
@@ -110,42 +104,57 @@ export default function Home() {
             <line x1="142" y1="200" x2="152" y2="200" stroke="#7a5c18" strokeWidth="1" opacity="0.6" />
             <line x1="248" y1="200" x2="258" y2="200" stroke="#7a5c18" strokeWidth="1" opacity="0.6" />
           </g>
-          <circle cx="200" cy="200" r="170" stroke="#1e1400" strokeWidth="1" />
-          <g className="lch-orbit" filter="url(#glow)">
+          {/* Orbit dashed guide ring */}
+          <circle cx="200" cy="200" r="170" stroke="#3a2800" strokeWidth="0.8" strokeDasharray="2 12" opacity="0.5" />
+
+          {/* Orbiting cartridges — 3 druhy, alternujúce po 60°
+              Pistola (9mm), Puška (bottleneck), Brokovnica (shell)
+              Pre-rotácia = uhol pozície → náboj vždy hrotom od centra */}
+          <g className="lch-orbit">
+
+            {/* 9mm pistol @ 0° → (200,30) */}
             <g transform="translate(200,30)">
-              <rect x="-16" y="-6" width="30" height="8" rx="2" fill="#b08828" />
-              <rect x="13" y="-4" width="5" height="6" rx="1" fill="#b08828" />
-              <rect x="-14" y="2" width="8" height="14" rx="2" fill="#9a7420" />
+              <path d="M-3.5,6 L-3.5,-3 Q0,-12 3.5,-3 L3.5,6 L4.5,8 L-4.5,8 Z"
+                    fill="none" stroke="#c9a84c" strokeWidth="1.2" />
             </g>
+
+            {/* Rifle bottleneck @ 60° → (347,115) */}
             <g transform="translate(347,115) rotate(60)">
-              <path d="M-4,7 L-4,-2 Q0,-13 4,-2 L4,7 Z" fill="#e0b84e" />
-              <rect x="-4.5" y="7" width="9" height="4" rx="1" fill="#c9a84c" opacity="0.7" />
+              <path d="M-1.2,6 L-1.2,0 L-3.8,-3 Q0,-14 3.8,-3 L1.2,0 L1.2,6 L2.2,8 L-2.2,8 Z"
+                    fill="none" stroke="#c9a84c" strokeWidth="1.2" />
             </g>
+
+            {/* Shotgun shell @ 120° → (347,285) */}
             <g transform="translate(347,285) rotate(120)">
-              <rect x="-16" y="-6" width="30" height="8" rx="2" fill="#b08828" />
-              <rect x="13" y="-4" width="5" height="6" rx="1" fill="#b08828" />
-              <rect x="-14" y="2" width="8" height="14" rx="2" fill="#9a7420" />
+              <path d="M-5,6 L-5,-3 L-3,-8 L3,-8 L5,-3 L5,6 L5.5,8 L-5.5,8 Z"
+                    fill="none" stroke="#c9a84c" strokeWidth="1.2" />
             </g>
+
+            {/* 9mm pistol @ 180° → (200,370) */}
             <g transform="translate(200,370) rotate(180)">
-              <path d="M-4,7 L-4,-2 Q0,-13 4,-2 L4,7 Z" fill="#e0b84e" />
-              <rect x="-4.5" y="7" width="9" height="4" rx="1" fill="#c9a84c" opacity="0.7" />
+              <path d="M-3.5,6 L-3.5,-3 Q0,-12 3.5,-3 L3.5,6 L4.5,8 L-4.5,8 Z"
+                    fill="none" stroke="#c9a84c" strokeWidth="1.2" />
             </g>
+
+            {/* Rifle bottleneck @ 240° → (53,285) */}
             <g transform="translate(53,285) rotate(240)">
-              <rect x="-16" y="-6" width="30" height="8" rx="2" fill="#b08828" />
-              <rect x="13" y="-4" width="5" height="6" rx="1" fill="#b08828" />
-              <rect x="-14" y="2" width="8" height="14" rx="2" fill="#9a7420" />
+              <path d="M-1.2,6 L-1.2,0 L-3.8,-3 Q0,-14 3.8,-3 L1.2,0 L1.2,6 L2.2,8 L-2.2,8 Z"
+                    fill="none" stroke="#c9a84c" strokeWidth="1.2" />
             </g>
+
+            {/* Shotgun shell @ 300° → (53,115) */}
             <g transform="translate(53,115) rotate(300)">
-              <path d="M-4,7 L-4,-2 Q0,-13 4,-2 L4,7 Z" fill="#e0b84e" />
-              <rect x="-4.5" y="7" width="9" height="4" rx="1" fill="#c9a84c" opacity="0.7" />
+              <path d="M-5,6 L-5,-3 L-3,-8 L3,-8 L5,-3 L5,6 L5.5,8 L-5.5,8 Z"
+                    fill="none" stroke="#c9a84c" strokeWidth="1.2" />
             </g>
+
           </g>
+
           <circle cx="200" cy="200" r="4.5" fill="#c9a84c" className="lch-pulse" />
           <circle cx="200" cy="200" r="1.5" fill="#f0d860" />
         </svg>
         <div className="loader-bottom">
           <div className="loader-title">Strelnica Lackovce</div>
-          <div className="loader-label">Načítava sa</div>
           <div className="loader-progress"><div className="loader-progress-bar" /></div>
         </div>
       </div>
